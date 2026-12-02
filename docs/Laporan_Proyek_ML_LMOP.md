@@ -478,9 +478,7 @@ Konfigurasi tersebut diterapkan secara konsisten pada ketiga dataset dengan meng
 
 **Regularisasi:**
 
-Model Linear Regression standar tidak menerapkan regularisasi L1 maupun L2. Hal ini dilakukan agar model tetap sederhana dan dapat digunakan sebagai pembanding awal terhadap model Advanced XGBoost Regressor.
-
-Tidak dilakukan hyperparameter tuning khusus pada model Baseline karena eksperimen ini berfokus pada pengukuran performa awal Linear Regression menggunakan konfigurasi standar.
+Pada eksperimen awal, model baseline menggunakan konfigurasi Linear Regression standar tanpa regularisasi. Selanjutnya, dilakukan eksperimen tuning tambahan menggunakan GridSearchCV dengan membandingkan Linear Regression dan Ridge Regression untuk mengevaluasi kemungkinan peningkatan performa melalui regularisasi L2.
 
 ---
 
@@ -517,6 +515,38 @@ Berdasarkan hasil eksperimen, Linear Regression berhasil digunakan sebagai model
 Perbedaan tersebut menunjukkan bahwa kemampuan model linear dalam memperkirakan produktivitas hasil panen dipengaruhi oleh karakteristik masing-masing dataset.
 
 Hasil eksperimen Baseline ini selanjutnya digunakan sebagai dasar perbandingan dengan model Advanced XGBoost Regressor pada validation set untuk mengetahui perbedaan performa kedua pendekatan.
+
+
+### 6.1.6 Hasil Hyperparameter Tuning Baseline [O → P]
+
+Setelah memperoleh hasil awal Linear Regression, dilakukan eksperimen tambahan berupa *hyperparameter tuning* untuk mengetahui apakah pengaturan model dan penerapan regularisasi dapat meningkatkan performa baseline. Proses tuning menggunakan metode `GridSearchCV` dengan strategi 5-Fold Cross-Validation, `shuffle=True`, dan `random_state=42`.
+
+Konfigurasi yang diuji terdiri dari Linear Regression dengan variasi parameter `fit_intercept`, serta Ridge Regression dengan variasi nilai `alpha` sebesar 0,01; 0,1; 1; 10; dan 100. Pencarian dilakukan secara eksklusif pada data training dengan menggunakan skor negatif Root Mean Squared Error sebagai dasar pemilihan model terbaik.
+
+Hasil pencarian menunjukkan bahwa Ridge Regression dengan `alpha=1` dan `fit_intercept=True` menjadi konfigurasi terbaik pada ketiga dataset.
+
+**Perbandingan Hasil Sebelum dan Sesudah Tuning:**
+
+| Dataset | Model Awal | RMSE Awal | Model Tuning | RMSE Tuning | MAE Tuning | R² Tuning |
+|---|---|---:|---|---:|---:|---:|
+| Dataset 1 | Linear Regression | 43.524,4545 | Ridge | 43.526,5087 | 30.215,0428 | 0,747202 |
+| Dataset 2 | Linear Regression | 0,499890 | Ridge | 0,499890 | 0,398886 | 0,913032 |
+| Dataset 3 | Linear Regression | 5,093535 | Ridge | 5,093486 | 4,059713 | 0,982172 |
+
+**Analisis Hasil Tuning:**
+
+1. **Dataset 1:** Ridge Regression menghasilkan Validation RMSE sebesar 43.526,5087, sedikit lebih tinggi dibandingkan Linear Regression awal sebesar 43.524,4545. Meskipun nilai MAE mengalami penurunan, perubahan performa secara keseluruhan sangat kecil.
+
+2. **Dataset 2:** Hasil tuning menunjukkan nilai RMSE yang hampir identik dengan model awal. Nilai MAE dan R² juga tidak mengalami perubahan yang berarti, sehingga penerapan Ridge belum memberikan peningkatan performa yang signifikan.
+
+3. **Dataset 3:** Ridge Regression menghasilkan penurunan RMSE yang sangat kecil, yaitu dari 5,093535 menjadi 5,093486. Nilai MAE juga mengalami sedikit penurunan, sedangkan R² meningkat secara marginal.
+
+**Kesimpulan:**
+
+Berdasarkan hasil tuning, Ridge Regression dengan `alpha=1` dan `fit_intercept=True` terpilih sebagai konfigurasi terbaik berdasarkan hasil 5-Fold Cross-Validation pada ketiga dataset. Namun, evaluasi pada validation set menunjukkan bahwa perubahan performanya relatif kecil dibandingkan Linear Regression awal.
+
+Eksperimen tuning ini menunjukkan bahwa penambahan regularisasi belum memberikan peningkatan yang berarti pada model baseline. Hasil tersebut tetap digunakan sebagai bahan perbandingan dalam proses evaluasi dengan model Advanced XGBoost Regressor dan Deep Learning MLP.
+
 
 ---
 
