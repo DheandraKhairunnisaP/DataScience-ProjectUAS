@@ -1,4 +1,13 @@
 venv
 .env
-data/processed_data/
+__pycache__/
+*.py[cod]
+predictions_dataset_*.csv
+data/processed_data/*_splits.pkl
 *.pkl
+!models/xgb_tuned_dataset_1.pkl
+!models/tuned_baseline_dataset_2.pkl
+!models/tuned_baseline_dataset_3.pkl
+!data/processed_data/dataset_1_preprocessor.pkl
+!data/processed_data/dataset_2_preprocessor.pkl
+!data/processed_data/dataset_3_preprocessor.pkl
