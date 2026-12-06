@@ -1,0 +1,5 @@
+Crop,Region,Soil_Type,Soil_pH,Rainfall_mm,Temperature_C,Humidity_pct,Fertilizer_Used_kg,Irrigation,Pesticides_Used_kg,Planting_Density,Previous_Crop
+Rice,Region_A,Sandy,5.8,260.0,33.5,34.0,120.0,Flood,20.0,14.0,Maize
+Maize,Region_B,Sandy,5.7,230.0,33.0,32.0,110.0,Flood,18.0,12.0,Wheat
+Wheat,Region_C,Sandy,5.9,245.0,32.5,35.0,115.0,Sprinkler,22.0,13.0,Barley
+Barley,Region_D,Clay,6.0,220.0,32.8,33.0,100.0,Flood,16.0,11.0,Rice

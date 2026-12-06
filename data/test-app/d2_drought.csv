@@ -1,0 +1,6 @@
+Region,Soil_Type,Crop,Rainfall_mm,Temperature_Celsius,Fertilizer_Used,Irrigation_Used,Weather_Condition,Days_to_Harvest
+South,Loam,Rice,160.0,35.5,True,False,Sunny,110
+West,Sandy,Maize,130.0,36.0,False,False,Sunny,95
+North,Chalky,Wheat,145.0,34.5,False,False,Sunny,105
+East,Sandy,Soybean,120.0,35.0,True,False,Sunny,90
+West,Chalky,Barley,110.0,34.0,False,False,Sunny,85

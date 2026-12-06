@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediksi Hasil Panen &amp; Anomali Iklim | L-M-O-P</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="dossier-masthead">
+    <div class="frame masthead-meta-row">
+      <div class="meta-cluster">
+        <span class="doc-ref">ML-UAS-2026</span>
+        <span class="divider-pipe">|</span>
+        <span>SDG 2 &amp; SDG 13</span>
+      </div>
+      <div class="meta-cluster">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="apiStatus">MENGHUBUNGKAN...</span>
+      </div>
+    </div>
+
+    <div class="frame masthead-title-row">
+      <h1>Prediksi Hasil Panen &amp; Kerentanan Iklim</h1>
+      <div class="masthead-authors">
+        Dheandra Khairunnisa P. (244311009) &bull; Dzakwan Daris F. (244311011)
+      </div>
+    </div>
+  </header>
+
+  <main class="frame main-dossier">
+    <section id="serverErrorBanner" class="error-banner hidden" role="alert">
+      <div class="error-banner-body">
+        <strong>Server Offline</strong>
+        <p id="serverErrorDetail">Gagal menghubungi /api/schemas.</p>
+      </div>
+      <button type="button" class="btn-outline-ink" id="retryInitBtn">Coba Lagi</button>
+    </section>
+
+    <nav class="mode-strip" aria-label="Menu Utama">
+      <button type="button" class="mode-tab active" data-tab="singleTab">
+        <span class="tab-idx">01</span> Prediksi Tunggal
+      </button>
+      <button type="button" class="mode-tab" data-tab="batchTab">
+        <span class="tab-idx">02</span> Batch CSV (Auto-Detect)
+      </button>
+      <button type="button" class="mode-tab" data-tab="evalTab">
+        <span class="tab-idx">03</span> Benchmark 9 Model
+      </button>
+    </nav>
+
+    <section id="singleTab" class="tab-panel active">
+      <div class="workbench-grid">
+        <div class="workbench-input">
+          <div class="panel-header">
+            <div>
+              <span class="micro-label">INPUT PARAMETER</span>
+              <h2>Data Cuaca &amp; Komoditas</h2>
+            </div>
+            <div id="presetButtons" class="preset-buttons"></div>
+          </div>
+
+          <form id="predictForm" novalidate>
+            <div id="coreFields" class="parameter-grid core-grid">
+              <div class="skeleton-field"></div>
+              <div class="skeleton-field"></div>
+              <div class="skeleton-field"></div>
+            </div>
+
+            <div class="toggle-strip" role="group" aria-label="Data Tambahan Opsional">
+              <span class="toggle-heading">Data tambahan yang Anda miliki (opsional):</span>
+              <div class="toggle-options">
+                <label class="toggle-box" for="toggleFarm">
+                  <input type="checkbox" id="toggleFarm" />
+                  <span>Manajemen Lahan</span>
+                  <small>Irigasi, pupuk, hari panen</small>
+                </label>
+                <label class="toggle-box" for="toggleSensor">
+                  <input type="checkbox" id="toggleSensor" />
+                  <span>Sensor Tanah &amp; Dosis</span>
+                  <small>pH tanah, kelembapan, kg/ha</small>
+                </label>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <span class="micro-label" id="detailLabel">PARAMETER TAMBAHAN</span>
+              <div id="detailFields" class="parameter-grid">
+                <div class="skeleton-field"></div>
+                <div class="skeleton-field"></div>
+              </div>
+            </div>
+
+            <div id="formValidationError" class="inline-error hidden" role="alert"></div>
+
+            <div class="submit-bar">
+              <div class="interaction-readout">
+                <span class="micro-label">RAINFALL &times; TEMP</span>
+                <strong id="liveInteraction">0.00</strong>
+              </div>
+              <button type="submit" class="btn-rust" id="predictBtn">Prediksi Hasil Panen</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="workbench-telemetry">
+          <div class="telemetry-header">
+            <span class="micro-label">HASIL PREDIKSI</span>
+            <span class="telemetry-tag" id="telemetryState">SIAP</span>
+          </div>
+
+          <div class="yield-display">
+            <div class="yield-number" id="yieldOutput">--</div>
+            <div class="yield-unit">TON / HEKTAR (TONS/HA)</div>
+          </div>
+
+          <div class="delta-strip" id="deltaBox">
+            <span>VS CUACA NORMAL</span>
+            <strong id="deltaValue">--</strong>
+          </div>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Model Otomatis</dt>
+              <dd id="metaModel">-</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Akurasi Uji (R&sup2; / RMSE)</dt>
+              <dd id="metaMetrics">-</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Baseline Normal</dt>
+              <dd id="metaBaseline">-</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Latensi</dt>
+              <dd id="metaLatency">-</dd>
+            </div>
+          </dl>
+
+          <div class="advisory-note">
+            <span class="micro-label">STATUS KERENTANAN</span>
+            <p id="advisoryText">Sesuaikan parameter atau pilih skenario untuk menghitung estimasi.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="batchTab" class="tab-panel">
+      <div class="batch-layout">
+        <div class="batch-uploader">
+          <div class="panel-header">
+            <div>
+              <span class="micro-label">DETEKSI SKEMA OTOMATIS</span>
+              <h2>Unggah CSV Tanpa Pilih Model</h2>
+            </div>
+          </div>
+
+          <form id="batchForm">
+            <label class="file-ledger-box" for="csvFileInput">
+              <input type="file" id="csvFileInput" accept=".csv" required />
+              <span class="micro-label">BERKAS .CSV (UTF-8)</span>
+              <strong id="fileLabel">Klik untuk memilih berkas CSV</strong>
+              <span class="file-meta" id="fileMeta">Belum ada berkas dipilih.</span>
+            </label>
+            <button type="submit" class="btn-rust" id="batchSubmitBtn" disabled>Proses &amp; Unduh Hasil</button>
+          </form>
+
+          <div id="batchStatus" class="status-box hidden" role="status"></div>
+        </div>
+
+        <aside class="batch-templates">
+          <span class="micro-label">TEMPLATE CONTOH</span>
+          <h3>Format Kolom Didukung</h3>
+          <div class="template-links">
+            <a href="/api/sample-csv/1" class="template-item">
+              <strong>Makro Nasional</strong>
+              <span>XGBoost &bull; Unduh CSV</span>
+            </a>
+            <a href="/api/sample-csv/2" class="template-item">
+              <strong>Manajemen Lahan</strong>
+              <span>Tuned Ridge &bull; Unduh CSV</span>
+            </a>
+            <a href="/api/sample-csv/3" class="template-item">
+              <strong>Sensor Tanah</strong>
+              <span>Tuned Ridge &bull; Unduh CSV</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="evalTab" class="tab-panel">
+      <div class="eval-header">
+        <div>
+          <span class="micro-label">TEST SET EVALUATION (BAB 7)</span>
+          <h2>Perbandingan 9 Model</h2>
+        </div>
+        <span class="eval-source">docs/eval_results/test_set_evaluation_9_models.csv</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Model</th>
+              <th class="num-col">Sampel</th>
+              <th class="num-col">Val RMSE</th>
+              <th class="num-col">Test RMSE</th>
+              <th class="num-col">Test MAE</th>
+              <th class="num-col">Test R&sup2;</th>
+              <th class="num-col">ms/1k</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="evalTableBody">
+            <tr>
+              <td colspan="9" class="empty-cell">Memuat tabel evaluasi...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="figures-grid">
+        <figure class="dossier-figure">
+          <img src="/assets/plots/eval_1_test_model_comparison.png" alt="Perbandingan RMSE dan R2 Test Set" loading="lazy" />
+          <figcaption><strong>Gambar 7.1</strong> — Perbandingan Test RMSE dan R&sup2;.</figcaption>
+        </figure>
+        <figure class="dossier-figure">
+          <img src="/assets/plots/eval_2_test_actual_vs_predicted.png" alt="Actual vs Predicted Test Set" loading="lazy" />
+          <figcaption><strong>Gambar 7.2</strong> — Aktual vs Prediksi pada Test Set.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dossier-footer">
+    <div class="frame footer-row">
+      <span>Politeknik Negeri Madiun &bull; TRPL &bull; UAS Machine Learning 2026</span>
+      <span>XGBoost (D1) &bull; Tuned Ridge (D2, D3)</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Crop,Region,Soil_Type,Soil_pH,Rainfall_mm,Temperature_C,Humidity_pct,Fertilizer_Used_kg,Irrigation,Pesticides_Used_kg,Planting_Density,Previous_Crop
+Rice,Region_A,Loam,6.5,920.0,25.0,68.0,210.0,Drip,20.0,18.0,Maize
+Wheat,Region_B,Clay,6.7,820.0,23.5,62.0,185.0,Sprinkler,22.0,16.0,Barley
+Maize,Region_C,Loam,6.4,880.0,24.8,65.0,195.0,Drip,18.0,15.0,Rice
+Barley,Region_D,Loam,6.6,790.0,22.5,60.0,170.0,Sprinkler,15.0,17.0,Wheat

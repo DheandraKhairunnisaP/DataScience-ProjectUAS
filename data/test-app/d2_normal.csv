@@ -1,0 +1,6 @@
+Region,Soil_Type,Crop,Rainfall_mm,Temperature_Celsius,Fertilizer_Used,Irrigation_Used,Weather_Condition,Days_to_Harvest
+South,Loam,Rice,680.0,26.5,True,True,Rainy,110
+East,Silt,Wheat,620.0,24.0,True,True,Cloudy,115
+North,Clay,Maize,590.0,25.5,True,True,Cloudy,100
+West,Loam,Soybean,540.0,26.0,True,True,Sunny,95
+South,Peaty,Barley,600.0,23.5,True,False,Cloudy,105
