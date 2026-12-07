@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prediksi Hasil Panen &amp; Anomali Iklim | L-M-O-P</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -15,6 +16,8 @@
         <span>SDG 2 &amp; SDG 13</span>
       </div>
       <div class="meta-cluster">
+        <button type="button" class="btn-tour" id="startTourBtn">Panduan Tur</button>
+        <span class="divider-pipe">|</span>
         <span class="status-dot" id="statusDot"></span>
         <span id="apiStatus">MENGHUBUNGKAN...</span>
       </div>
@@ -37,7 +40,7 @@
       <button type="button" class="btn-outline-ink" id="retryInitBtn">Coba Lagi</button>
     </section>
 
-    <nav class="mode-strip" aria-label="Menu Utama">
+    <nav class="mode-strip" id="modeStrip" aria-label="Menu Utama">
       <button type="button" class="mode-tab active" data-tab="singleTab">
         <span class="tab-idx">01</span> Prediksi Tunggal
       </button>
@@ -67,7 +70,7 @@
               <div class="skeleton-field"></div>
             </div>
 
-            <div class="toggle-strip" role="group" aria-label="Data Tambahan Opsional">
+            <div class="toggle-strip" id="toggleStrip" role="group" aria-label="Data Tambahan Opsional">
               <span class="toggle-heading">Data tambahan yang Anda miliki (opsional):</span>
               <div class="toggle-options">
                 <label class="toggle-box" for="toggleFarm">
@@ -93,7 +96,7 @@
 
             <div id="formValidationError" class="inline-error hidden" role="alert"></div>
 
-            <div class="submit-bar">
+            <div class="submit-bar" id="submitBar">
               <div class="interaction-readout">
                 <span class="micro-label">RAINFALL &times; TEMP</span>
                 <strong id="liveInteraction">0.00</strong>
@@ -103,7 +106,7 @@
           </form>
         </div>
 
-        <aside class="workbench-telemetry">
+        <aside class="workbench-telemetry" id="telemetryPanel">
           <div class="telemetry-header">
             <span class="micro-label">HASIL PREDIKSI</span>
             <span class="telemetry-tag" id="telemetryState">SIAP</span>
@@ -242,6 +245,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>

@@ -495,5 +495,102 @@ function renderEvaluationTable(evalData) {
   });
 }
 
+const TOUR_STORAGE_KEY = "agroclimate_tour_seen_v1";
+
+function startGuidedTour() {
+  if (!window.driver || !window.driver.js || !window.driver.js.driver) return;
+
+  const singleTabBtn = document.querySelector('.mode-tab[data-tab="singleTab"]');
+  if (singleTabBtn && !singleTabBtn.classList.contains("active")) {
+    singleTabBtn.click();
+  }
+
+  const createDriver = window.driver.js.driver;
+  const tour = createDriver({
+    showProgress: true,
+    animate: false,
+    allowClose: true,
+    popoverClass: "agro-driver-popover",
+    nextBtnText: "Lanjut",
+    prevBtnText: "Kembali",
+    doneBtnText: "Selesai",
+    progressText: "{{current}} / {{total}}",
+    onDestroyed: () => {
+      try {
+        localStorage.setItem(TOUR_STORAGE_KEY, "1");
+      } catch (e) {}
+    },
+    steps: [
+      {
+        element: "#coreFields",
+        popover: {
+          title: "1. Input Cuaca & Komoditas",
+          description: "Isi komoditas utama, curah hujan, dan suhu lingkungan sebagai parameter dasar prediksi.",
+          side: "bottom",
+          align: "start",
+        },
+      },
+      {
+        element: "#presetButtons",
+        popover: {
+          title: "2. Simulasi Anomali Iklim",
+          description: "Uji sensitivitas hasil panen secara instan dengan preset Normal, Kekeringan, atau Suhu Ekstrem.",
+          side: "bottom",
+          align: "end",
+        },
+      },
+      {
+        element: "#toggleStrip",
+        popover: {
+          title: "3. Routing Model Otomatis",
+          description: "Centang data tambahan bila tersedia. Sistem otomatis mengalihkan input ke XGBoost (Makro) atau Tuned Ridge (Lahan/Sensor).",
+          side: "top",
+          align: "start",
+        },
+      },
+      {
+        element: "#submitBar",
+        popover: {
+          title: "4. Fitur Interaksi & Inferensi",
+          description: "Nilai Rainfall × Temperature dihitung otomatis sebelum dijalankan ke pipeline model terpilih.",
+          side: "top",
+          align: "start",
+        },
+      },
+      {
+        element: "#telemetryPanel",
+        popover: {
+          title: "5. Estimasi & Status Kerentanan",
+          description: "Menampilkan prediksi dalam ton/ha, persentase deviasi terhadap cuaca normal, serta model pemenang yang aktif.",
+          side: "left",
+          align: "start",
+        },
+      },
+      {
+        element: "#modeStrip",
+        popover: {
+          title: "6. Batch CSV & Benchmark 9 Model",
+          description: "Beralih ke tab 02 untuk unggah CSV (deteksi kolom otomatis) atau tab 03 untuk melihat tabel evaluasi Bab 7.",
+          side: "bottom",
+          align: "start",
+        },
+      },
+    ],
+  });
+
+  tour.drive();
+}
+
+const startTourBtn = document.getElementById("startTourBtn");
+if (startTourBtn) {
+  startTourBtn.addEventListener("click", startGuidedTour);
+}
+
 setupTabs();
-initApp();
+initApp().then(() => {
+  try {
+    if (!localStorage.getItem(TOUR_STORAGE_KEY)) {
+      startGuidedTour();
+    }
+  } catch (e) {}
+});
