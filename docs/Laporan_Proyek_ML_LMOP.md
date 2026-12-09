@@ -8,7 +8,7 @@
 - **Dosen Pengampu:** Gus Nanang Syaifuddiin, S.Kom., M.Kom.
 - **Tahun Akademik:** 2026, Semester 5
 - **Link GitHub Repository:** (https://github.com/DheandraKhairunnisaP/DataScience-ProjectUAS.git)
-- **Link Video Pembahasan:** [URL Video (YouTube/Drive)]
+- **Link Video Pembahasan:** (https://drive.google.com/file/d/1xX98Mqd5jFKrd3nWhAd4-_jfU-PThgSg/view?usp=drivesdk)
 - **SDG yang Dipilih:** Goal 2 Zero Hunger dengan , didukung oleh Goal 13 Climate Action
 - **Target SDG yang Relevan:** Target 2.4 (Pertanian Berkelanjutan) dan Target 13.1 (Ketahanan terhadap Dampak Perubahan Iklim).
 
